@@ -39,7 +39,6 @@ const { loading, error, metrics, derivedSorted, addTask, updateTask, deleteTask,
 
   const filtered = useMemo(() => {
     return derivedSorted.filter(t => {
-      // if (q && !t.title.toLowerCase().includes(q.toLowerCase())) return false;
       if (q && t.title && !t.title.toLowerCase().includes(q.toLowerCase())) return false;
       if (q && !t.title) return false;
       if (fStatus !== 'All' && t.status !== fStatus) return false;
